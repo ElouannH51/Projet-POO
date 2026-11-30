@@ -36,33 +36,49 @@ Dans le jeu de la vie, il existe plusieurs types de configurations appelées mot
 #### Structures stables
 
 Les structures stables sont des formes qui ne changent plus au fil des générations. Une fois créées, elles conservent toujours la même disposition.
+
 **Exemple : le Block**
+
 ![Block](images/Block.png)
-Source : https://fr.wikipedia.org/wiki/Bloc_%28jeu_de_la_vie%29
+
+>Source : https://fr.wikipedia.org/wiki/Bloc_%28jeu_de_la_vie%29
+
 Il est composé de 4 cellules formant un carré. C'est l'une des structures stables les plus simples.
 
 #### Oscillateurs
 
 Les oscillateurs sont des formes qui changent régulièrement de configuration avant de revenir à leur état initial. Le nombre de générations nécessaires pour retrouver leur forme de départ correspond à leur période.
+
 **Exemple : le Blinker**
+
 ![Blinker](images/blinker.png)
-Source : https://www.paleotechnologist.net/?p=451
+
+>Source : https://www.paleotechnologist.net/?p=451
+
 Il est composé de 3 cellules alignées. Il alterne entre une position horizontale et une position verticale. Sa période est de 2 générations.
 
 #### Vaisseaux
 
 Les vaisseaux sont des formes capables de se déplacer sur la grille tout en conservant leur configuration générale.
+
 **Exemple : le Glider**
+
 ![Glider](images/Glider.png)
-Source : https://www.reddit.com/r/place/comments/ttqkkj/id_love_to_see_a_glider_from_conways_game_of_life/
+
+>Source : https://www.reddit.com/r/place/comments/ttqkkj/id_love_to_see_a_glider_from_conways_game_of_life/
+
 Il est composé de 5 cellules et se déplace en diagonale sur la grille au fil des générations.
 
 #### Mathusalems
 
 Les mathusalems sont de petites configurations qui évoluent pendant un grand nombre de générations avant de finir par se stabiliser ou disparaître.
+
 **Exemple : le R-pentomino**
+
 ![R-pentomino](images/Pentomino_R.png)
-Source : https://fr.wikipedia.org/wiki/Mathusalem_(automate_cellulaire)
+
+>Source : https://fr.wikipedia.org/wiki/Mathusalem_(automate_cellulaire)
+
 Il est composé de seulement 5 cellules, mais son évolution dure 1 103 générations avant de se stabiliser.
 
 #### Puffeurs
@@ -72,9 +88,13 @@ Les puffeurs sont des formes qui se déplacent sur la grille tout en laissant de
 #### Canons
 
 Les canons sont des configurations capables de produire régulièrement d'autres formes de vie, généralement des vaisseaux.
+
 **Exemple : le canon à planeurs de Gosper**
+
 ![Canon_Gosper](images/Gosper%20Glider%20Gun.png)
-Source : https://www.researchgate.net/figure/The-Gosper-Glider-Gun-representing-scalable-growth-Source-Elaborated-for-this-study_fig3_399820995
+
+>Source : https://www.researchgate.net/figure/The-Gosper-Glider-Gun-representing-scalable-growth-Source-Elaborated-for-this-study_fig3_399820995
+
 Il produit un nouveau Glider toutes les 30 générations.
 
 #### Jardins d'Éden
