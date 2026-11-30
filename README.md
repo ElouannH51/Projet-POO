@@ -39,9 +39,11 @@ Les structures stables sont des formes qui ne changent plus au fil des générat
 
 **Exemple : le Block**
 
-![Block](images/Block.png)
+<p align="center">
+  <img src="images/Block.png" alt="Block">
+</p>
 
->Source : https://fr.wikipedia.org/wiki/Bloc_%28jeu_de_la_vie%29
+> Source : https://fr.wikipedia.org/wiki/Bloc_%28jeu_de_la_vie%29
 
 Il est composé de 4 cellules formant un carré. C'est l'une des structures stables les plus simples.
 
@@ -51,9 +53,11 @@ Les oscillateurs sont des formes qui changent régulièrement de configuration a
 
 **Exemple : le Blinker**
 
-![Blinker](images/blinker.png)
+<p align="center">
+  <img src="images/blinker.png" alt="Blinker">
+</p>
 
->Source : https://www.paleotechnologist.net/?p=451
+> Source : https://www.paleotechnologist.net/?p=451
 
 Il est composé de 3 cellules alignées. Il alterne entre une position horizontale et une position verticale. Sa période est de 2 générations.
 
@@ -63,9 +67,11 @@ Les vaisseaux sont des formes capables de se déplacer sur la grille tout en con
 
 **Exemple : le Glider**
 
-![Glider](images/Glider.png)
+<p align="center">
+  <img src="images/Glider.png" alt="Glider">
+</p>
 
->Source : https://www.reddit.com/r/place/comments/ttqkkj/id_love_to_see_a_glider_from_conways_game_of_life/
+> Source : https://www.reddit.com/r/place/comments/ttqkkj/id_love_to_see_a_glider_from_conways_game_of_life/
 
 Il est composé de 5 cellules et se déplace en diagonale sur la grille au fil des générations.
 
@@ -75,9 +81,11 @@ Les mathusalems sont de petites configurations qui évoluent pendant un grand no
 
 **Exemple : le R-pentomino**
 
-![R-pentomino](images/Pentomino_R.png)
+<p align="center">
+  <img src="images/Pentomino_R.png" alt="R-pentomino">
+</p>
 
->Source : https://fr.wikipedia.org/wiki/Mathusalem_(automate_cellulaire)
+> Source : https://fr.wikipedia.org/wiki/Mathusalem_(automate_cellulaire)
 
 Il est composé de seulement 5 cellules, mais son évolution dure 1 103 générations avant de se stabiliser.
 
@@ -91,9 +99,11 @@ Les canons sont des configurations capables de produire régulièrement d'autres
 
 **Exemple : le canon à planeurs de Gosper**
 
-![Canon_Gosper](images/Gosper%20Glider%20Gun.png)
+<p align="center">
+  <img src="images/Gosper%20Glider%20Gun.png" alt="Canon_Gosper">
+</p>
 
->Source : https://www.researchgate.net/figure/The-Gosper-Glider-Gun-representing-scalable-growth-Source-Elaborated-for-this-study_fig3_399820995
+> Source : https://www.researchgate.net/figure/The-Gosper-Glider-Gun-representing-scalable-growth-Source-Elaborated-for-this-study_fig3_399820995
 
 Il produit un nouveau Glider toutes les 30 générations.
 
