@@ -1,0 +1,29 @@
+flowchart TD
+    A([Début]) --> B[Initialisation de l'interface graphique]
+    B --> C[Création de la fenêtre SFML]
+    C --> D[Initialisation de la grille]
+    D --> E[Affichage de la grille]
+    E --> F[L'utilisateur place ses cellules]
+    F --> G[Comptage des voisines vivantes]
+    G --> H{La cellule est-elle vivante ?}
+
+    H -->|Oui| I{Nombre de voisines vivantes}
+    H -->|Non| J{Nombre de voisines vivantes}
+
+    I -->|Moins de 2| K[La cellule meurt]
+    I -->|2 ou 3| L[La cellule reste vivante]
+    I -->|Plus de 3| M[La cellule meurt]
+
+    J -->|Exactement 3| N[La cellule devient vivante]
+    J -->|Autre nombre| O[La cellule reste morte]
+
+    K --> P[Mise à jour de la grille]
+    L --> P
+    M --> P
+    N --> P
+    O --> P
+
+    P --> Q[Affichage de la nouvelle génération]
+    Q --> R{Fenêtre toujours ouverte ?}
+    R -->|Oui| G
+    R -->|Non| S([Fin])
