@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor Utilisateur
+    participant IG as Interface Graphique
+    participant G as Grille
+    participant J as Jeu de la vie
+
+    Utilisateur ->> IG : Lance la simulation
+    IG ->> G : Demande les informations de la grille
+    G -->> IG : Renvoie l'état des cellules
+    IG ->> Utilisateur : Affiche la grille
+
+    loop Tant que la fenêtre est ouverte
+        IG ->> IG : Vérifie les événements utilisateur
+
+        alt L'utilisateur modifie la grille
+            Utilisateur ->> IG : Clique sur une cellule
+            IG ->> G : Modifie l'état de la cellule
+            G -->> IG : Confirme la modification
+        else Aucune modification
+            IG ->> J : Demande le calcul de la génération suivante
+            J ->> G : Récupère l'état des cellules
+            G -->> J : Renvoie les informations
+            J ->> J : Applique les règles du jeu
+            J ->> G : Met à jour la grille
+            J -->> IG : Renvoie la nouvelle génération
+        end
+
+        IG ->> Utilisateur : Affiche la grille actualisée
+    end
