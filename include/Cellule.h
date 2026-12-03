@@ -6,7 +6,7 @@ class Cellule {
         int Generation;
     
     public :
-        Cellule(bool vivante);
+        Cellule(bool vivante = false);
         bool estVivante() const;
         void setEtat(bool vivante);
 };
