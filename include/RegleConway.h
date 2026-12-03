@@ -2,7 +2,7 @@
 #include "Cellule.h"
 #include "Regledujeu.h"
 
-class RegleConway : public RegleDeJeu {
+class RegleConway : public RegleDuJeu {
 public:
     bool calculerNouvelEtat(
         const Cellule& cellule,
