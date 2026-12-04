@@ -1,3 +1,4 @@
+#include <iostream>
 #include "Grille.h"
 
 Grille::Grille(int largeur, int hauteur)
@@ -41,4 +42,24 @@ Cellule& Grille::getCellule(int x, int y) const
 void Grille::setCellule(int x, int y, bool vivante)
 {
     getCellule(x, y).setEtat(vivante);
+}
+
+void Grille::afficher() const
+{
+    for (int y = 0; y < hauteur; y++)
+    {
+        for (int x = 0; x < largeur; x++)
+        {
+            if (cellules[y][x].estVivante())
+            {
+                std::cout << "X ";
+            }
+            else
+            {
+                std::cout << ". ";
+            }
+        }
+
+        std::cout << std::endl;
+    }
 }

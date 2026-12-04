@@ -14,4 +14,6 @@ class Grille {
         int getHauteur() const;
         Cellule& getCellule(int x, int y) const;
         void setCellule(int x, int y, bool vivante);
+        
+        void afficher() const;
 };
