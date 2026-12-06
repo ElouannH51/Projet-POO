@@ -1,6 +1,11 @@
 #include "Cellule.h"
 
-Cellule(bool vivante = false);
-bool estVivante() const = false;
+Cellule::Cellule(bool vivante):EstVivante(vivante){};
 
+bool Cellule::estVivante() const{
+    return EstVivante;
+};
 
+void Cellule::setEtat(bool vivante){
+    EstVivante = vivante;
+};

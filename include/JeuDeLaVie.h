@@ -2,8 +2,7 @@
 #include "Grille.h"
 #include "RegleDuJeu.h"
 
-class JeuDeLaVie
-{
+class JeuDeLaVie{
 private:
     Grille grille;
     int generation;

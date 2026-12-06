@@ -1,10 +1,7 @@
-
 #pragma once
-
 #include "Grille.h"
 
-class GestionFichier
-{
+class GestionFichier{
 public:
     void enregistrerGeneration(const Grille& grille, int generation);
 };

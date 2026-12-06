@@ -1,8 +1,7 @@
 #pragma once
-
 #include "Cellule.h"
 
-class RegleDuJeu {
+class RegleDuJeu{
 public:
     virtual bool calculerNouvelEtat(
         const Cellule& cellule,
@@ -12,11 +11,10 @@ public:
     virtual ~RegleDuJeu() = default;
 };
 
-class RegleConway : public RegleDuJeu {
+class RegleConway : public RegleDuJeu{
 public:
     bool calculerNouvelEtat(
         const Cellule& cellule,
         int nbVoisinsVivants
     ) const override;
 };
-
