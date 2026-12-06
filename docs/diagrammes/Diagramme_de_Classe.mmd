@@ -71,7 +71,7 @@ classDiagram
     JeuDeLaVie "1" *-- "1" Grille : possède
     JeuDeLaVie --> "1" RegleEvolution : utilise
     Grille "1" *-- "1..*" Cellule : contient
-    RegleConway ..|> RegleEvolution : implémente
+    RegleConway ..|> RegleEvolution : Hérite
 
     InterfaceGraphique *-- RenduGrille : possède
     InterfaceGraphique *-- GestionEvenements : possède

@@ -1,19 +1,10 @@
-#include <fstream>
-#include <iostream>
 
-using namespace std;
+#pragma once
 
-int main()
+#include "Grille.h"
+
+class GestionFichier
 {
-    ofstream Flux("C:/Nanoc/scores.txt");
-
-    Flux << "# GENERATION 0" << endl;
-    Flux << "" << endl;
-    Flux << "" << endl;
-    Flux << "" << endl;
-    Flux << "" << endl;
-
-    Flux.close();
-
-    return 0;
-}
+public:
+    void enregistrerGeneration(const Grille& grille, int generation);
+};
