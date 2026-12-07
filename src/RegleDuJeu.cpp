@@ -7,7 +7,6 @@ bool RegleConway::calculerNouvelEtat(const Cellule& cellule,int nbVoisinsVivants
         return (nbVoisinsVivants == 2 ||
                 nbVoisinsVivants == 3);
     };
-
     // Si elle est morte, elle naît avec 3 voisins
     return (nbVoisinsVivants == 3);
 };

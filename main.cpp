@@ -1,22 +1,33 @@
+
 #include <iostream>
-#include <string>
-#include <vector>
-#include <SFML/Graphics.hpp>
-#include <optional>
-#include <ctime>
-#include <cstdlib>
-#include "Cellule.h"
-#include "GestionFichier.h"
-#include "Regledujeu.h"
+#include <exception>
+
 #include "JeuDeLaVie.h"
-#include "Grille.h"
+#include "GestionFichier.h"
 #include "InterfaceGraphique.h"
 
-interfacegraphique.initializeGrid();
-
-
 int main() {
-    InterfaceGraphique interface;
-    interface.lancer();
+    try{
+        // Création du jeu avec une grille de 80 x 80
+        JeuDeLaVie jeu(80, 80);
+        // Création du gestionnaire de fichiers
+        GestionFichier fichier;
+        // Création de l'interface graphique
+        InterfaceGraphique interface;
+        // Initialisation de la grille
+        jeu.initialiser();
+        // Enregistrement de la génération initiale
+        fichier.enregistrerGeneration(
+            jeu.getGrille(),
+            jeu.getGeneration()
+        );
+        // Lancement de la simulation graphique
+        interface.lancer(jeu, fichier);
+    };
+    catch (const std::exception& erreur){
+        std::cerr << "Erreur : " << erreur.what() << std::endl;
+        return 1;
+    };
+    std::cout << "Fin du programme." << std::endl;
     return 0;
-};
+}
