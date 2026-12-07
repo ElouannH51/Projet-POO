@@ -3,7 +3,7 @@
     {
       "name": "Win32",
       "includePath": [
-        "C:\\Users\\pauli\\Downloads\\SFML-2.6.2\\include"
+        "C:\\Users\\pauli\\Downloads\\SFML-3.1.0\\SFML-3.1.0\\include"
       ],
       "compilerPath": "C:/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64msvcrt-14.0.0-r3/mingw64/bin/g++.exe",
       "cppStandard": "c++17"
