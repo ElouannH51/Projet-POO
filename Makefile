@@ -1,14 +1,14 @@
 
 CXX = g++
 CXXFLAGS = -std=c++17 -g -Wall -Wextra -Werror
-LDLIBS = -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-network -lsfml-system
+LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system
 
-COMMON_SRCS = $(shell find src -type f -name '*.cpp')
-HEADERS = $(shell find include -type f -name '*.h')
+COMMON_SRCS = $(wildcard src/*.cpp)
+HEADERS = $(wildcard include/*.h)
 
 all: main jeu_gui
 
-# Mode console
+# Version racine (main.cpp a la racine, utilise aussi SFML)
 main: main.cpp $(COMMON_SRCS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -Iinclude main.cpp $(COMMON_SRCS) -o main $(LDLIBS)
 

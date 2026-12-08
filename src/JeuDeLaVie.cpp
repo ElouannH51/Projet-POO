@@ -13,7 +13,7 @@ JeuDeLaVie::JeuDeLaVie(int largeur, int hauteur)
 void JeuDeLaVie::initialiser(){
     for (int y = 0; y < grille.getHauteur(); y++){
         for (int x = 0; x < grille.getLargeur(); x++){
-            bool vivante = (std::rand() % 2 == 1);
+            bool vivante = (std::rand() % 5 == 0);
 
             grille.setCellule(x, y, vivante);
         };
