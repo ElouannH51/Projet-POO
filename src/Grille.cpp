@@ -1,68 +1,86 @@
-
 #include "Grille.h"
 #include <stdexcept>
-// Constructeur : alloue la grille dynamiquement (tableau de lignes, chaque ligne = tableau de cellules)
-Grille::Grille(int largeur, int hauteur)
-{
-        // On refuse les dimensions nulles ou négatives
-    if (largeur <= 0 || hauteur <= 0)    {
+
+// Constructeur : vérifie les dimensions et alloue la mémoire de la grille
+Grille::Grille(int largeur, int hauteur) {
+
+    // Refuse les dimensions nulles ou négatives
+    if (largeur <= 0 || hauteur <= 0) {
         throw std::invalid_argument("Dimensions invalides");
-    };
+    }
 
     this->largeur = largeur;
     this->hauteur = hauteur;
-    // Allocation du tableau de pointeurs (un par ligne), initialisés à nullptr grâce à ()
+
+    // Alloue le tableau de lignes et initialise les pointeurs à nullptr
     cellules = new Cellule*[hauteur]();
 
-    try{
-    // Allocation de chaque ligne (Cellule() est appelé pour chaque case : cellules mortes)
-        for (int y = 0; y < hauteur; y++){
+    try {
+        // Alloue les cellules de chaque ligne
+        for (int y = 0; y < hauteur; y++) {
             cellules[y] = new Cellule[largeur];
-        };
+        }
     }
-    catch (...)
-    {
-        for (int y = 0; y < hauteur; y++){
+    catch (...) {
+        // Libère les lignes déjà allouées en cas d'erreur
+        for (int y = 0; y < hauteur; y++) {
             delete[] cellules[y];
-        };
+        }
 
+        // Libère le tableau principal
         delete[] cellules;
-        throw;
-    };
-};
 
-Grille::~Grille(){
-    for (int y = 0; y < hauteur; y++){
+        // Relance l'erreur
+        throw;
+    }
+}
+
+// Destructeur : libère la mémoire utilisée par la grille
+Grille::~Grille() {
+    // Libère chaque ligne de cellules
+    for (int y = 0; y < hauteur; y++) {
         delete[] cellules[y];
     }
 
+    // Libère le tableau de pointeurs
     delete[] cellules;
-};
+}
 
-int Grille::getLargeur() const{
+// Retourne la largeur de la grille
+int Grille::getLargeur() const {
     return largeur;
-};
+}
 
-int Grille::getHauteur() const{
+// Retourne la hauteur de la grille
+int Grille::getHauteur() const {
     return hauteur;
-};
-// Retourne une référence modifiable vers la cellule (x, y)
-Cellule& Grille::getCellule(int x, int y){
-    if (x < 0 || x >= largeur || y < 0 || y >= hauteur){
+}
+
+// Retourne une référence modifiable vers une cellule
+Cellule& Grille::getCellule(int x, int y) {
+
+    // Vérifie que les coordonnées sont dans les limites de la grille
+    if (x < 0 || x >= largeur || y < 0 || y >= hauteur) {
         throw std::out_of_range("Cellule hors de la grille");
     }
 
     return cellules[y][x];
-};
+}
 
-const Cellule& Grille::getCellule(int x, int y) const{
-    if (x < 0 || x >= largeur || y < 0 || y >= hauteur){
+// Retourne une référence constante vers une cellule
+const Cellule& Grille::getCellule(int x, int y) const {
+
+    // Vérifie que les coordonnées sont dans les limites de la grille
+    if (x < 0 || x >= largeur || y < 0 || y >= hauteur) {
         throw std::out_of_range("Cellule hors de la grille");
     }
 
     return cellules[y][x];
-};
-// Définit l'état de la cellule (x, y) ; réutilise getCellule() pour profiter de la vérification des limites
-void Grille::setCellule(int x, int y, bool vivante){
+}
+
+// Modifie l'état d'une cellule (vivante ou morte)
+void Grille::setCellule(int x, int y, bool vivante) {
+
+    // Utilise getCellule() pour vérifier les coordonnées
     getCellule(x, y).setEtat(vivante);
-};
+}

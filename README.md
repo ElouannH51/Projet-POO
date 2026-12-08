@@ -5,28 +5,35 @@
 ### Qu'est-ce que le jeu de la vie ?
 
 Le **jeu de la vie** (aussi appelé *Game of Life*) est un jeu imaginé par le mathématicien John Horton Conway en 1970.
+
 Il s'agit d'un automate cellulaire qui fonctionne sur une grille composée de cellules. Chaque cellule peut être soit vivante, soit morte.
+
 Le but est d'observer l'évolution de ces cellules au fil des générations, en fonction de leur environnement et de règles précises.
 
 ### Quelles sont les règles ?
 
 Le jeu de la vie repose sur 4 règles qui déterminent l'évolution de chaque cellule :
+
 1. Une cellule vivante avec moins de 2 voisines vivantes meurt par isolement.
 2. Une cellule vivante avec 2 ou 3 voisines vivantes survit.
 3. Une cellule vivante avec plus de 3 voisines vivantes meurt par surpopulation.
 4. Une cellule morte avec exactement 3 voisines vivantes devient vivante.
 
 Chaque cellule possède 8 voisines : les cellules situées autour d'elle, horizontalement, verticalement et en diagonale.
+
 Ces règles sont appliquées simultanément à toutes les cellules à chaque nouvelle génération.
 
 ### Comment jouer ?
 
 Le jeu de la vie ne fonctionne pas comme un jeu classique puisqu'il n'y a pas de joueur qui contrôle directement les cellules.
+
 Le fonctionnement est assez simple :
+
 - On crée une grille avec des cellules vivantes et mortes.
 - On choisit une configuration de départ.
 - On lance la simulation.
 - On observe l'évolution des cellules au fil des générations.
+
 Il est possible de créer différentes configurations pour observer les résultats et les comportements qu'elles peuvent produire.
 
 ## Les différentes formes de vie
@@ -114,12 +121,15 @@ Les jardins d'Éden sont des configurations particulières qui ne peuvent pas ê
 #### Constructeurs universels
 
 Les constructeurs universels sont des configurations complexes capables de construire d'autres structures dans le jeu de la vie.
+
 Ils montrent que les règles du jeu peuvent permettre de reproduire des mécanismes proches de ceux d'un ordinateur.
 
 #### Dimension et complexité
 
 Le jeu de la vie peut être étudié selon plusieurs dimensions, notamment la taille de la grille, le nombre de cellules et la complexité des configurations.
+
 Plusieurs éléments peuvent être observés :
+
 - Le nombre de cellules nécessaires à la création d'une forme.
 - Le nombre de générations nécessaires à son évolution.
 - La vitesse de déplacement des vaisseaux.
@@ -128,11 +138,260 @@ Plusieurs éléments peuvent être observés :
 #### Questions mathématiques
 
 Le jeu de la vie soulève également plusieurs questions mathématiques sur son fonctionnement et ses possibilités.
+
 Par exemple :
+
 - Est-ce qu'une configuration peut évoluer indéfiniment sans se stabiliser ?
 - Existe-t-il une limite au nombre de formes possibles ?
 - Peut-on réaliser des calculs informatiques avec le jeu de la vie ?
 - Est-il possible de prévoir l'évolution d'une configuration ?
+
 Ces questions montrent que le jeu de la vie, malgré ses règles simples, possède une grande complexité.
 
-## Arborescence du projet 
+---
+
+## Arborescence du projet
+
+Le projet est organisé en plusieurs dossiers afin de séparer les fichiers d'en-tête, les fichiers sources, la documentation et les ressources graphiques.
+
+```text
+Projet-POO/
+│
+├── include/
+│   ├── Cellule.h
+│   ├── Grille.h
+│   ├── JeuDeLaVie.h
+│   ├── RegleDuJeu.h
+│   ├── GestionFichier.h
+│   ├── InterfaceGraphique.h
+│   └── TestUnitaire.h
+│
+├── src/
+│   ├── Cellule.cpp
+│   ├── Grille.cpp
+│   ├── JeuDeLaVie.cpp
+│   ├── RegleDuJeu.cpp
+│   ├── GestionFichier.cpp
+│   ├── InterfaceGraphique.cpp
+│   └── TestUnitaire.cpp
+│
+├── docs/
+│   ├── diagrammes/
+│   └── images/
+│       ├── Block.png
+│       ├── blinker.png
+│       ├── Glider.png
+│       ├── Pentomino_R.png
+│       └── Gosper Glider Gun.png
+│
+├── .vscode/
+│   └── tasks.json
+│
+├── main.cpp
+├── Makefile
+├── .gitignore
+└── README.md
+```
+
+### Rôle des différents dossiers et fichiers
+
+| Dossier ou fichier | Description |
+|---|---|
+| `include/` | Contient les fichiers d'en-tête `.h` qui déclarent les classes et leurs méthodes. |
+| `src/` | Contient les fichiers `.cpp` qui implémentent les différentes classes. |
+| `docs/` | Regroupe la documentation et les diagrammes du projet. |
+| `docs/images/` | Contient les images utilisées dans le README. |
+| `.vscode/` | Contient la configuration de compilation de Visual Studio Code. |
+| `main.cpp` | Point d'entrée du programme. |
+| `Makefile` | Permet de compiler le projet à l'aide de commandes Make. |
+| `.gitignore` | Définit les fichiers qui ne doivent pas être envoyés sur Git. |
+
+---
+
+## Diagrammes du projet
+
+Les diagrammes suivants présentent le fonctionnement général du programme, son architecture et les interactions entre ses différentes classes.
+
+### 1. Diagramme de flux
+
+Ce diagramme représente les principales étapes du fonctionnement du jeu, depuis son initialisation jusqu'à la fermeture de la fenêtre.
+
+```mermaid
+flowchart TD
+    A([Début]) --> B[Initialisation du générateur aléatoire]
+    B --> C[Création de la fenêtre SFML]
+    C --> D[Création du JeuDeLaVie]
+    D --> E[Initialisation de la grille]
+    E --> F[Affichage de la génération actuelle]
+
+    F --> G{Fenêtre toujours ouverte ?}
+    G -->|Non| H([Fin])
+    G -->|Oui| I[Gestion des événements SFML]
+
+    I --> J[Comptage des voisines vivantes]
+    J --> K[Application de la règle de Conway]
+    K --> L[Calcul de la nouvelle génération]
+    L --> M[Mise à jour de la grille]
+    M --> N[Attente de 200 ms]
+    N --> F
+```
+
+### 2. Diagramme de classes
+
+Ce diagramme présente les différentes classes du projet, leurs attributs, leurs méthodes et leurs relations.
+
+```mermaid
+classDiagram
+
+    class Cellule {
+        -vivante_ : bool
+        +Cellule(vivante : bool = false)
+        +estVivante() bool
+        +setEtat(vivante : bool) void
+    }
+
+    class Grille {
+        -largeur : int
+        -hauteur : int
+        -cellules : Cellule**
+        +Grille(largeur : int, hauteur : int)
+        +~Grille()
+        +getLargeur() int
+        +getHauteur() int
+        +getCellule(x : int, y : int) Cellule
+        +getCellule(x : int, y : int) const Cellule
+        +setCellule(x : int, y : int, vivante : bool) void
+    }
+
+    class JeuDeLaVie {
+        -grille : Grille
+        -generation : int
+        -regle : RegleConway
+        +JeuDeLaVie(largeur : int, hauteur : int)
+        +initialiser() void
+        +calculerGenerationSuivante() void
+        +reinitialiser() void
+        +getGeneration() int
+        +getGrille() Grille
+        +getGrille() const Grille
+    }
+
+    class RegleDuJeu {
+        <<abstract>>
+        +calculerNouvelEtat(cellule : Cellule, voisinesVivantes : int) bool
+    }
+
+    class RegleConway {
+        +calculerNouvelEtat(cellule : Cellule, nbVoisinsVivants : int) bool
+    }
+
+    class GestionFichier {
+        +enregistrerGeneration(grille : Grille, generation : int) void
+    }
+
+    class InterfaceGraphique {
+        -cellSize : int
+        -gridWidth : int
+        -gridHeight : int
+        -window : sf::RenderWindow
+        -grid : vector
+        -initializeGrid() void
+        -renderGrid() void
+        +InterfaceGraphique()
+        +lancer() void
+    }
+
+    class TestsUnitaires {
+        <<namespace>>
+        +executerTousLesTests() void
+        +verifierGrilleAIteration(...) bool
+        +testerOscillateurBlinker() void
+        +testerStructureStableBlock() void
+        +testerDeplacementGlider() void
+        +testerBornesEtExceptions() void
+    }
+
+    Grille "1" *-- "1..*" Cellule : contient
+    JeuDeLaVie "1" *-- "1" Grille : possède
+    JeuDeLaVie "1" *-- "1" RegleConway : utilise
+    RegleConway --|> RegleDuJeu : hérite
+    GestionFichier --> Grille : sauvegarde
+    TestsUnitaires --> JeuDeLaVie : teste
+    InterfaceGraphique ..> Grille : affichage indépendant
+```
+
+### 3. Diagramme de séquence
+
+Ce diagramme représente les échanges entre les différentes parties du programme lors du lancement et de l'exécution de la simulation.
+
+```mermaid
+sequenceDiagram
+    actor Utilisateur
+    participant M as Main
+    participant SFML as Fenêtre SFML
+    participant J as JeuDeLaVie
+    participant G as Grille
+    participant R as RegleConway
+
+    Utilisateur ->> M : Lance le programme
+    M ->> SFML : Crée la fenêtre
+    M ->> J : Crée le jeu (80x80)
+    M ->> J : initialiser()
+    J ->> G : Initialise les cellules aléatoirement
+
+    loop Tant que la fenêtre est ouverte
+        M ->> SFML : Vérifie les événements
+        SFML -->> M : Retourne les événements
+
+        alt L'utilisateur ferme la fenêtre
+            M ->> SFML : close()
+        else La fenêtre reste ouverte
+            M ->> G : getGrille()
+            M ->> M : renderGrille()
+            M ->> SFML : Affiche la grille
+
+            M ->> J : calculerGenerationSuivante()
+            J ->> G : Récupère les cellules
+            G -->> J : Renvoie leurs états
+            J ->> R : calculerNouvelEtat()
+            R -->> J : Renvoie le nouvel état
+            J ->> G : Met à jour la grille
+
+            M ->> M : Attend 200 ms
+        end
+    end
+
+    M ->> SFML : Ferme la fenêtre
+    M -->> Utilisateur : Fin du programme
+```
+
+---
+
+## Technologies utilisées
+
+- **C++** : langage de programmation utilisé pour développer le moteur du jeu.
+- **SFML** : bibliothèque graphique utilisée pour créer la fenêtre et afficher les cellules.
+- **Git et GitHub** : outils utilisés pour le suivi des modifications et le travail collaboratif.
+- **Visual Studio Code** : environnement de développement utilisé pour écrire et compiler le programme.
+
+## Compilation du projet
+
+Le projet utilise SFML 3 et nécessite un compilateur C++ compatible.
+
+Depuis le dossier racine du projet, la compilation peut être effectuée avec :
+
+```bash
+make
+```
+
+Pour lancer le programme :
+
+```bash
+./jeu_gui
+```
+
+Pour nettoyer les fichiers générés lors de la compilation :
+
+```bash
+make clean
+```

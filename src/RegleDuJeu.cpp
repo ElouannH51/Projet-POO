@@ -1,4 +1,4 @@
-#include "Regledujeu.h"
+#include "RegleDuJeu.h"
 
 bool RegleConway::calculerNouvelEtat(const Cellule& cellule,int nbVoisinsVivants) const{
     // Si la cellule est vivante

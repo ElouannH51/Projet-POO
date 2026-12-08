@@ -14,6 +14,11 @@ public:
 // Destructeur : libère la mémoire allouée pour les cellules
     ~Grille();
 
+// interdit la copie. Sans ça, deux grilles copiées partageraient la même
+// mémoire et la libéreraient deux fois (plantage). Maintenant le compilateur refuse.
+    Grille(const Grille&) = delete;
+    Grille& operator=(const Grille&) = delete;
+    
 // Accesseurs sur les dimensions de la grille
     int getLargeur() const;
     int getHauteur() const;

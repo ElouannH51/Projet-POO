@@ -1,9 +1,8 @@
-
 classDiagram
 
     class Cellule {
-        -vivante : bool
-        +Cellule(vivante : bool)
+        -vivante_ : bool
+        +Cellule(vivante : bool = false)
         +estVivante() bool
         +setEtat(vivante : bool) void
     }
@@ -11,72 +10,68 @@ classDiagram
     class Grille {
         -largeur : int
         -hauteur : int
-        -cellules : Cellule[][]
+        -cellules : Cellule**
         +Grille(largeur : int, hauteur : int)
+        +~Grille()
         +getLargeur() int
         +getHauteur() int
         +getCellule(x : int, y : int) Cellule
+        +getCellule(x : int, y : int) const Cellule
         +setCellule(x : int, y : int, vivante : bool) void
-        +compterVoisinesVivantes(x : int, y : int) int
-        +initialiserAleatoirement() void
-        +initialiserVide() void
-        +copier() Grille
     }
 
     class JeuDeLaVie {
         -grille : Grille
         -generation : int
-        -regle : RegleEvolution
-        -enCours : bool
-        +JeuDeLaVie(grille : Grille)
+        -regle : RegleConway
+        +JeuDeLaVie(largeur : int, hauteur : int)
+        +initialiser() void
         +calculerGenerationSuivante() void
-        +appliquerRegles() void
-        +lancerSimulation() void
-        +mettreEnPause() void
         +reinitialiser() void
         +getGeneration() int
         +getGrille() Grille
+        +getGrille() const Grille
     }
 
-    class RegleEvolution {
-        <<interface>>
-        +calculerNouvelEtat(vivante : bool, voisinesVivantes : int) bool
+    class RegleDuJeu {
+        <<abstract>>
+        +calculerNouvelEtat(cellule : Cellule, voisinesVivantes : int) bool
     }
 
     class RegleConway {
-        +calculerNouvelEtat(vivante : bool, voisinesVivantes : int) bool
+        +calculerNouvelEtat(cellule : Cellule, nbVoisinsVivants : int) bool
+    }
+
+    class GestionFichier {
+        +enregistrerGeneration(grille : Grille, generation : int) void
     }
 
     class InterfaceGraphique {
+        -cellSize : int
+        -gridWidth : int
+        -gridHeight : int
         -window : sf::RenderWindow
-        -rendu : RenduGrille
-        -evenements : GestionEvenements
-        +creerFenetre() void
-        +executer(jeu : JeuDeLaVie) void
-        +afficher(jeu : JeuDeLaVie) void
-        +fermer() void
+        -grid : vector
+        -initializeGrid() void
+        -renderGrid() void
+        +InterfaceGraphique()
+        +lancer() void
     }
 
-    class RenduGrille {
-        -tailleCellule : int
-        +dessinerGrille(window, grille : Grille) void
-        +dessinerCellule(window, cellule : Cellule, x : int, y : int) void
+    class TestsUnitaires {
+        <<namespace>>
+        +executerTousLesTests() void
+        +verifierGrilleAIteration(...) bool
+        +testerOscillateurBlinker() void
+        +testerStructureStableBlock() void
+        +testerDeplacementGlider() void
+        +testerBornesEtExceptions() void
     }
 
-    class GestionEvenements {
-        +traiterEvenements(window) void
-        +gererFermeture(window) void
-    }
-
-    JeuDeLaVie "1" *-- "1" Grille : possède
-    JeuDeLaVie --> "1" RegleEvolution : utilise
     Grille "1" *-- "1..*" Cellule : contient
-    RegleConway ..|> RegleEvolution : Hérite
-
-    InterfaceGraphique *-- RenduGrille : possède
-    InterfaceGraphique *-- GestionEvenements : possède
-
-    InterfaceGraphique --> JeuDeLaVie : affiche et contrôle
-    RenduGrille --> Grille : dessine
-    RenduGrille --> Cellule : représente
-    GestionEvenements --> InterfaceGraphique : gère la fenêtre
+    JeuDeLaVie "1" *-- "1" Grille : possède
+    JeuDeLaVie "1" *-- "1" RegleConway : utilise
+    RegleConway --|> RegleDuJeu : hérite
+    GestionFichier --> Grille : sauvegarde
+    TestsUnitaires --> JeuDeLaVie : teste
+    InterfaceGraphique ..> Grille : affichage indépendant

@@ -1,19 +1,18 @@
 #include "JeuDeLaVie.h"
 #include <vector>
 #include <cstdlib>
-#include <ctime>
 
 JeuDeLaVie::JeuDeLaVie(int largeur, int hauteur)
     : grille(largeur, hauteur), generation(0)
 {
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+    // (srand déplacé dans main : on ne réinitialise le hasard qu'une seule fois)
 };
 
 // Initialise la grille aléatoirement
 void JeuDeLaVie::initialiser(){
     for (int y = 0; y < grille.getHauteur(); y++){
         for (int x = 0; x < grille.getLargeur(); x++){
-            bool vivante = (std::rand() % 5 == 0);
+            bool vivante = (std::rand() % 100 < 40); // 40% de chance d'être vivante
 
             grille.setCellule(x, y, vivante);
         };

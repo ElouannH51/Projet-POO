@@ -1,4 +1,3 @@
-
 CXX = g++
 CXXFLAGS = -std=c++17 -g -Wall -Wextra -Werror
 LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system
@@ -15,7 +14,9 @@ main: main.cpp $(COMMON_SRCS) $(HEADERS)
 # Mode graphique
 jeu_gui: interface_graphique/main.cpp $(COMMON_SRCS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -Iinclude interface_graphique/main.cpp $(COMMON_SRCS) -o jeu_gui $(LDLIBS)
-
+# Tests unitaires
+test: main_test.cpp $(COMMON_SRCS) $(HEADERS)
+	$(CXX) $(CXXFLAGS) -Iinclude main_test.cpp $(COMMON_SRCS) -o test $(LDLIBS)
 clean:
 	rm -f main main.exe jeu_gui jeu_gui.exe main-debug
 

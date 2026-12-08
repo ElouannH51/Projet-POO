@@ -1,11 +1,11 @@
 #include "Cellule.h"
 // Constructeur : initialise l'état de la cellule avec la valeur reçue
-Cellule::Cellule(bool vivante):EstVivante(vivante){};
+Cellule::Cellule(bool vivante):vivante_(vivante){};
 
 bool Cellule::estVivante() const{
-    return EstVivante;
+    return vivante_;
 };
 // Modifie l'état de la cellule
 void Cellule::setEtat(bool vivante){
-    EstVivante = vivante;
+    vivante_ = vivante;
 };

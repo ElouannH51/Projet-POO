@@ -1,29 +1,38 @@
 sequenceDiagram
     actor Utilisateur
-    participant IG as Interface Graphique
+    participant M as Main
+    participant SFML as Fenêtre SFML
+    participant J as JeuDeLaVie
     participant G as Grille
-    participant J as Jeu de la vie
+    participant R as RegleConway
 
-    Utilisateur ->> IG : Lance la simulation
-    IG ->> G : Demande les informations de la grille
-    G -->> IG : Renvoie l'état des cellules
-    IG ->> Utilisateur : Affiche la grille
+    Utilisateur ->> M : Lance le programme
+    M ->> SFML : Crée la fenêtre
+    M ->> J : Crée le jeu (80x80)
+    M ->> J : initialiser()
+    J ->> G : Initialise les cellules aléatoirement
 
     loop Tant que la fenêtre est ouverte
-        IG ->> IG : Vérifie les événements utilisateur
+        M ->> SFML : Vérifie les événements
+        SFML -->> M : Retourne les événements
 
-        alt L'utilisateur modifie la grille
-            Utilisateur ->> IG : Clique sur une cellule
-            IG ->> G : Modifie l'état de la cellule
-            G -->> IG : Confirme la modification
-        else Aucune modification
-            IG ->> J : Demande le calcul de la génération suivante
-            J ->> G : Récupère l'état des cellules
-            G -->> J : Renvoie les informations
-            J ->> J : Applique les règles du jeu
+        alt L'utilisateur ferme la fenêtre
+            M ->> SFML : close()
+        else La fenêtre reste ouverte
+            M ->> G : getGrille()
+            M ->> M : renderGrille()
+            M ->> SFML : Affiche la grille
+
+            M ->> J : calculerGenerationSuivante()
+            J ->> G : Récupère les cellules
+            G -->> J : Renvoie leurs états
+            J ->> R : calculerNouvelEtat()
+            R -->> J : Renvoie le nouvel état
             J ->> G : Met à jour la grille
-            J -->> IG : Renvoie la nouvelle génération
-        end
 
-        IG ->> Utilisateur : Affiche la grille actualisée
+            M ->> M : Attend 200 ms
+        end
     end
+
+    M ->> SFML : Ferme la fenêtre
+    M -->> Utilisateur : Fin du programme
