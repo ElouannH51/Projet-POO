@@ -6,13 +6,17 @@
 #include "JeuDeLaVie.h"
 #include "RegleDuJeu.h"
 
+// Paramètres de l'affichage
 constexpr unsigned int CELL_SIZE = 10;
 constexpr int GRID_WIDTH = 80;
 constexpr int GRID_HEIGHT = 80;
 
+// Dessine la grille dans la fenêtre : un carré blanc par cellule vivante, sur fond noir
 void renderGrille(sf::RenderWindow& window, const Grille& grille) {
+// Efface l'image précédente en la remplissant de noir
     window.clear(sf::Color::Black);
 
+// Un seul carré réutilisé pour chaque cellule (1 pixel de moins pour voir le quadrillage)
     const float size = static_cast<float>(CELL_SIZE) - 1.0f;
     sf::RectangleShape cell(sf::Vector2f(size, size));
     cell.setFillColor(sf::Color::White);
@@ -28,11 +32,12 @@ void renderGrille(sf::RenderWindow& window, const Grille& grille) {
             }
         }
     }
-
+// Affiche à l'écran l'image qui vient d'être dessinée
     window.display();
 }
 
 int main() {
+// Création de la fenêtre : 80 x 10 = 800 pixels de côté
     sf::RenderWindow window(
         sf::VideoMode(sf::Vector2u(
             static_cast<unsigned int>(GRID_WIDTH) * CELL_SIZE,
@@ -40,7 +45,7 @@ int main() {
         )),
         "Game of Life - Conway"
     );
-
+// Création du jeu et remplissage aléatoire de la grille
     JeuDeLaVie jeu(GRID_WIDTH, GRID_HEIGHT);
     jeu.initialiser();
 
@@ -50,10 +55,11 @@ int main() {
                 window.close();
             }
         }
-
+        // 1) Calcul de la génération suivante
         jeu.calculerGenerationSuivante();
+        // 2) Affichage du résultat
         renderGrille(window, jeu.getGrille());
-
+// Pause de 100 ms : environ 10 générations par seconde
         sf::sleep(sf::milliseconds(100));
     }
 

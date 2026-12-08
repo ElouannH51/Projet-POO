@@ -3,7 +3,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <vector>
-
+// Classe qui gère une fenêtre SFML affichant une grille de cellules.
 class InterfaceGraphique {
 private:
     // Dimensions de l'affichage

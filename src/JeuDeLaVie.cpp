@@ -26,7 +26,7 @@ void JeuDeLaVie::initialiser(){
 void JeuDeLaVie::calculerGenerationSuivante(){
     int largeur = grille.getLargeur();
     int hauteur = grille.getHauteur();
-
+    
     // Création d'une grille temporaire
     std::vector<std::vector<bool>> nouvelleGrille(
         hauteur, std::vector<bool>(largeur, false)

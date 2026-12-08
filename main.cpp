@@ -11,7 +11,7 @@ constexpr int GRID_HEIGHT = 80;
 
 void renderGrille(sf::RenderWindow& window, const Grille& grille) {
     window.clear(sf::Color::Black);
-
+    // Un seul carré réutilisé pour chaque cellule (1 pixel de moins pour voir le quadrillage)
     const float size = static_cast<float>(CELL_SIZE) - 1.0f;
     sf::RectangleShape cell(sf::Vector2f(size, size));
     cell.setFillColor(sf::Color::White);
@@ -33,6 +33,7 @@ void renderGrille(sf::RenderWindow& window, const Grille& grille) {
 }
 
 int main() {
+        // Création de la fenêtre : 80 x 10 = 800 pixels de côté
     sf::RenderWindow window(
         sf::VideoMode(sf::Vector2u(
             static_cast<unsigned int>(GRID_WIDTH) * CELL_SIZE,
