@@ -36,6 +36,38 @@
                 "isDefault": false
             }
         },
+{
+    "label": "Build & Run Unit Tests",
+    "type": "shell",
+    "command": "C:/msys64/ucrt64/bin/g++.exe",
+    "args": [
+        "-std=c++17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Iinclude",
+        "tests/main_tests.cpp",
+        "src/Cellule.cpp",
+        "src/RegleDuJeu.cpp",
+        "src/Grille.cpp",
+        "src/JeuDeLaVie.cpp",
+        "src/TestsUnitaires.cpp",
+        "-o",
+        "tests_unitaires.exe",
+        "&&",
+        ".\\tests_unitaires.exe"
+    ],
+    "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+            "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+        }
+    },
+    "problemMatcher": [
+        "$gcc"
+    ],
+    "group": "test"
+},
         {
             "label": "Build Console",
             "type": "shell",

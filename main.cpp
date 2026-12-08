@@ -3,7 +3,7 @@
 #include "Cellule.h"
 #include "Grille.h"
 #include "JeuDeLaVie.h"
-#include "RegleDuJeu.h"
+#include "Regledujeu.h"
 
 constexpr unsigned int CELL_SIZE = 10;
 constexpr int GRID_WIDTH = 80;
