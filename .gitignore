@@ -1,2 +1,5 @@
 main
+jeu_gui
 *.o
+*.exe
+sauvegarde.txt

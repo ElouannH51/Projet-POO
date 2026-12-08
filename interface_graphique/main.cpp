@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
+#include <iostream>
 
 #include "Cellule.h"
 #include "Grille.h"
@@ -50,6 +51,8 @@ int main() {
     jeu.initialiser();
 
     while (window.isOpen()) {
+        static int generation = 0;
+        std::cout << "Generation : " << ++generation << std::endl;
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
                 window.close();
