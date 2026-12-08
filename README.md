@@ -134,3 +134,5 @@ Par exemple :
 - Peut-on réaliser des calculs informatiques avec le jeu de la vie ?
 - Est-il possible de prévoir l'évolution d'une configuration ?
 Ces questions montrent que le jeu de la vie, malgré ses règles simples, possède une grande complexité.
+
+## Arborescence du projet 

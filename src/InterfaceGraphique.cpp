@@ -17,20 +17,25 @@ void InterfaceGraphique::initializeGrid(){
 };
 // Dessine toutes les cellules vivantes dans la fenêtre
 void InterfaceGraphique::renderGrid(){
-    window.clear();
+    window.clear(sf::Color::White);
     sf::RectangleShape cell(
         sf::Vector2f(cellSize - 1.0f, cellSize - 1.0f)
     );
+    cell.setOutlineThickness(1.0f);
+    cell.setOutlineColor(sf::Color::Black);
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
             if (grid[x][y] == 1) {
-                // Conversion des coordonnées de la grille en coordonnées en pixels
-                cell.setPosition({
-                    static_cast<float>(x * cellSize),
-                    static_cast<float>(y * cellSize)
-                });
-                window.draw(cell);
+                cell.setFillColor(sf::Color::Black);
+            } else {
+                cell.setFillColor(sf::Color::White);
             };
+            // Conversion des coordonnées de la grille en coordonnées en pixels
+            cell.setPosition({
+                static_cast<float>(x * cellSize),
+                static_cast<float>(y * cellSize)
+            });
+            window.draw(cell);
         };
     };
     window.display();

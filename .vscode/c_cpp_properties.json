@@ -1,13 +1,23 @@
+
 {
     "configurations": [
         {
             "name": "Win32",
             "includePath": [
-                "C:\\Users\\pauli\\Downloads\\SFML-3.1.0\\SFML-3.1.0\\include",
-                "${workspaceFolder}/include"
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/**",
+                "C:/Users/eloua/Documents/CESI/A2/Blocs/Bloc 2 - C++/Projet/Git/SFML-3.1.0/include",
+                "C:/msys64/ucrt64/include"
             ],
-            "compilerPath": "C:/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64msvcrt-14.0.0-r3/mingw64/bin/g++.exe",
-            "cppStandard": "c++17"
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
         }
     ],
     "version": 4
