@@ -1,31 +1,27 @@
 #pragma once
 #include "Cellule.h"
 
-// Représente la grille 2D de cellules sur laquelle se déroule le jeu.
 class Grille{
 private:
-    int largeur;    //nombre de cellules en largeur (colonnes)
-    int hauteur;    //nombre de cellules en hauteur (lignes)
-    Cellule** cellules; // Tableau 2D alloué dynamiquement : cellules[y][x]
+    int largeur;
+    int hauteur;
+    Cellule** cellules;
 
 public:
-// Constructeur : crée une grille largeur x hauteur (toutes les cellules sont mortes)
+    // Constructeur et destructeur
     Grille(int largeur, int hauteur);
-// Destructeur : libère la mémoire allouée pour les cellules
     ~Grille();
 
-// interdit la copie. Sans ça, deux grilles copiées partageraient la même
-// mémoire et la libéreraient deux fois (plantage). Maintenant le compilateur refuse.
+    // Interdiction de copier une grille
     Grille(const Grille&) = delete;
     Grille& operator=(const Grille&) = delete;
-    
-// Accesseurs sur les dimensions de la grille
+
+    // Accesseurs
     int getLargeur() const;
     int getHauteur() const;
-
-// Accès à la cellule de coordonnées (x, y)
     Cellule& getCellule(int x, int y);
     const Cellule& getCellule(int x, int y) const;
 
+    // Modification d'une cellule
     void setCellule(int x, int y, bool vivante);
 };

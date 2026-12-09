@@ -13,11 +13,9 @@ void JeuDeLaVie::initialiser(){
     for (int y = 0; y < grille.getHauteur(); y++){
         for (int x = 0; x < grille.getLargeur(); x++){
             bool vivante = (std::rand() % 100 < 40); // 40% de chance d'être vivante
-
             grille.setCellule(x, y, vivante);
         };
     };
-
     generation = 0;
 };
 
@@ -25,7 +23,7 @@ void JeuDeLaVie::initialiser(){
 void JeuDeLaVie::calculerGenerationSuivante(){
     int largeur = grille.getLargeur();
     int hauteur = grille.getHauteur();
-    
+
     // Création d'une grille temporaire
     std::vector<std::vector<bool>> nouvelleGrille(
         hauteur, std::vector<bool>(largeur, false)
@@ -39,7 +37,6 @@ void JeuDeLaVie::calculerGenerationSuivante(){
             // Recherche des 8 cellules voisines
             for (int dy = -1; dy <= 1; dy++){
                 for (int dx = -1; dx <= 1; dx++){
-
                     if (dx == 0 && dy == 0){
                         continue;
                     };
@@ -50,7 +47,6 @@ void JeuDeLaVie::calculerGenerationSuivante(){
                     // Vérification des limites de la grille
                     if (nx >= 0 && nx < largeur &&
                         ny >= 0 && ny < hauteur){
-
                         if (grille.getCellule(nx, ny).estVivante()){
                             voisinsVivants++;
                         };
