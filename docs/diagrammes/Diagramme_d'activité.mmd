@@ -1,17 +1,15 @@
 flowchart TD
     A([Début]) --> B[Initialisation du générateur aléatoire]
-    B --> C[Création de la fenêtre SFML]
-    C --> D[Création du JeuDeLaVie]
-    D --> E[Initialisation de la grille]
-    E --> F[Affichage de la génération actuelle]
-
+    B --> C[Création du JeuDeLaVie et du GestionFichier]
+    C --> D[Initialisation de la grille]
+    D --> E[Création de la fenêtre SFML]
+    E --> F[Gestion des événements SFML]
     F --> G{Fenêtre toujours ouverte ?}
-    G -->|Non| H([Fin])
-    G -->|Oui| I[Gestion des événements SFML]
-
-    I --> J[Comptage des voisines vivantes]
-    J --> K[Application de la règle de Conway]
-    K --> L[Calcul de la nouvelle génération]
-    L --> M[Mise à jour de la grille]
-    M --> N[Attente de 200 ms]
+    G -->|Non| H[Sauvegarde de la dernière génération]
+    H --> I([Fin])
+    G -->|Oui| J[Affichage de la grille]
+    J --> K[Comptage des voisines vivantes]
+    K --> L[Application de la règle de Conway]
+    L --> M[Calcul et mise à jour de la génération]
+    M --> N[Attente de 150 ms]
     N --> F

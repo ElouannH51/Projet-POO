@@ -5,12 +5,16 @@ sequenceDiagram
     participant J as JeuDeLaVie
     participant G as Grille
     participant R as RegleConway
+    participant GF as GestionFichier
+    participant F as sauvegarde.txt
 
     Utilisateur ->> M : Lance le programme
-    M ->> SFML : Crée la fenêtre
+    M ->> M : Initialise le générateur aléatoire
     M ->> J : Crée le jeu (80x80)
+    M ->> GF : Crée le gestionnaire de fichiers
     M ->> J : initialiser()
     J ->> G : Initialise les cellules aléatoirement
+    M ->> SFML : Crée la fenêtre
 
     loop Tant que la fenêtre est ouverte
         M ->> SFML : Vérifie les événements
@@ -22,17 +26,19 @@ sequenceDiagram
             M ->> G : getGrille()
             M ->> M : renderGrille()
             M ->> SFML : Affiche la grille
-
             M ->> J : calculerGenerationSuivante()
             J ->> G : Récupère les cellules
             G -->> J : Renvoie leurs états
             J ->> R : calculerNouvelEtat()
             R -->> J : Renvoie le nouvel état
             J ->> G : Met à jour la grille
-
-            M ->> M : Attend 200 ms
+            M ->> M : Attend 150 ms
         end
     end
 
-    M ->> SFML : Ferme la fenêtre
+    M ->> GF : enregistrerGeneration(grille, generation)
+    GF ->> G : Lit les dimensions et les cellules
+    G -->> GF : Renvoie les informations de la grille
+    GF ->> F : Écrit le numéro de génération et la grille
+    GF -->> M : Sauvegarde terminée
     M -->> Utilisateur : Fin du programme

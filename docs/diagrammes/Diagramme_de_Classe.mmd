@@ -15,8 +15,8 @@ classDiagram
         +~Grille()
         +getLargeur() int
         +getHauteur() int
-        +getCellule(x : int, y : int) Cellule
-        +getCellule(x : int, y : int) const Cellule
+        +getCellule(x : int, y : int) Cellule&
+        +getCellule(x : int, y : int) const Cellule&
         +setCellule(x : int, y : int, vivante : bool) void
     }
 
@@ -29,8 +29,8 @@ classDiagram
         +calculerGenerationSuivante() void
         +reinitialiser() void
         +getGeneration() int
-        +getGrille() Grille
-        +getGrille() const Grille
+        +getGrille() Grille&
+        +getGrille() const Grille&
     }
 
     class RegleDuJeu {
@@ -72,6 +72,7 @@ classDiagram
     JeuDeLaVie "1" *-- "1" Grille : possède
     JeuDeLaVie "1" *-- "1" RegleConway : utilise
     RegleConway --|> RegleDuJeu : hérite
-    GestionFichier --> Grille : sauvegarde
+    GestionFichier ..> Grille : lit pour sauvegarder
     TestsUnitaires --> JeuDeLaVie : teste
     InterfaceGraphique ..> Grille : affichage indépendant
+```

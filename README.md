@@ -152,7 +152,7 @@ Ces questions montrent que le jeu de la vie, malgré ses règles simples, possè
 
 ## Arborescence du projet
 
-Le projet est organisé en plusieurs dossiers afin de séparer les fichiers d'en-tête, les fichiers sources, la documentation et les ressources graphiques.
+Le projet est organisé en plusieurs dossiers afin de séparer les fichiers d'en-tête, les fichiers sources, la documentation, les ressources graphiques et les sauvegardes de la simulation.
 
 ```text
 Projet-POO/
@@ -184,6 +184,9 @@ Projet-POO/
 │       ├── Pentomino_R.png
 │       └── Gosper Glider Gun.png
 │
+├── sauvegardes/
+│   └── sauvegarde.txt
+│
 ├── .vscode/
 │   └── tasks.json
 │
@@ -201,10 +204,21 @@ Projet-POO/
 | `src/` | Contient les fichiers `.cpp` qui implémentent les différentes classes. |
 | `docs/` | Regroupe la documentation et les diagrammes du projet. |
 | `docs/images/` | Contient les images utilisées dans le README. |
+| `sauvegardes/` | Contient les fichiers texte dans lesquels les états de la simulation sont enregistrés. |
 | `.vscode/` | Contient la configuration de compilation de Visual Studio Code. |
 | `main.cpp` | Point d'entrée du programme. |
 | `Makefile` | Permet de compiler le projet à l'aide de commandes Make. |
 | `.gitignore` | Définit les fichiers qui ne doivent pas être envoyés sur Git. |
+
+### Sauvegarde de la simulation
+
+À la fermeture de la fenêtre, le programme enregistre la dernière génération de la simulation dans le fichier `sauvegardes/sauvegarde.txt`.
+
+Le fichier contient le numéro de génération, les dimensions de la grille et l'état de chaque cellule. Une cellule vivante est représentée par `1` et une cellule morte par `0`.
+
+Les sauvegardes sont ajoutées à la fin du fichier afin de conserver les états enregistrés lors des différentes exécutions du programme.
+
+Le programme actuel permet d'enregistrer la simulation, mais ne propose pas de recharger une sauvegarde pour reprendre une ancienne partie.
 
 ---
 
@@ -212,27 +226,26 @@ Projet-POO/
 
 Les diagrammes suivants présentent le fonctionnement général du programme, son architecture et les interactions entre ses différentes classes.
 
-### 1. Diagramme de flux
+### 1. Diagramme d'activité
 
-Ce diagramme représente les principales étapes du fonctionnement du jeu, depuis son initialisation jusqu'à la fermeture de la fenêtre.
+Ce diagramme représente les principales étapes du fonctionnement du jeu, depuis son initialisation jusqu'à la sauvegarde de la dernière génération lors de la fermeture de la fenêtre.
 
 ```mermaid
 flowchart TD
     A([Début]) --> B[Initialisation du générateur aléatoire]
-    B --> C[Création de la fenêtre SFML]
-    C --> D[Création du JeuDeLaVie]
-    D --> E[Initialisation de la grille]
-    E --> F[Affichage de la génération actuelle]
+    B --> C[Création du JeuDeLaVie et du GestionFichier]
+    C --> D[Initialisation de la grille]
+    D --> E[Création de la fenêtre SFML]
+    E --> F[Gestion des événements SFML]
 
     F --> G{Fenêtre toujours ouverte ?}
-    G -->|Non| H([Fin])
-    G -->|Oui| I[Gestion des événements SFML]
-
-    I --> J[Comptage des voisines vivantes]
-    J --> K[Application de la règle de Conway]
-    K --> L[Calcul de la nouvelle génération]
-    L --> M[Mise à jour de la grille]
-    M --> N[Attente de 200 ms]
+    G -->|Non| H[Sauvegarde de la dernière génération]
+    H --> I([Fin])
+    G -->|Oui| J[Affichage de la grille]
+    J --> K[Comptage des voisines vivantes]
+    K --> L[Application de la règle de Conway]
+    L --> M[Calcul et mise à jour de la génération]
+    M --> N[Attente de 150 ms]
     N --> F
 ```
 
@@ -258,8 +271,8 @@ classDiagram
         +~Grille()
         +getLargeur() int
         +getHauteur() int
-        +getCellule(x : int, y : int) Cellule
-        +getCellule(x : int, y : int) const Cellule
+        +getCellule(x : int, y : int) Cellule&
+        +getCellule(x : int, y : int) const Cellule&
         +setCellule(x : int, y : int, vivante : bool) void
     }
 
@@ -272,8 +285,8 @@ classDiagram
         +calculerGenerationSuivante() void
         +reinitialiser() void
         +getGeneration() int
-        +getGrille() Grille
-        +getGrille() const Grille
+        +getGrille() Grille&
+        +getGrille() const Grille&
     }
 
     class RegleDuJeu {
@@ -315,14 +328,14 @@ classDiagram
     JeuDeLaVie "1" *-- "1" Grille : possède
     JeuDeLaVie "1" *-- "1" RegleConway : utilise
     RegleConway --|> RegleDuJeu : hérite
-    GestionFichier --> Grille : sauvegarde
+    GestionFichier ..> Grille : lit pour sauvegarder
     TestsUnitaires --> JeuDeLaVie : teste
     InterfaceGraphique ..> Grille : affichage indépendant
 ```
 
 ### 3. Diagramme de séquence
 
-Ce diagramme représente les échanges entre les différentes parties du programme lors du lancement et de l'exécution de la simulation.
+Ce diagramme représente les échanges entre les différentes parties du programme lors du lancement, de l'exécution et de la sauvegarde de la simulation.
 
 ```mermaid
 sequenceDiagram
@@ -332,12 +345,16 @@ sequenceDiagram
     participant J as JeuDeLaVie
     participant G as Grille
     participant R as RegleConway
+    participant GF as GestionFichier
+    participant F as sauvegarde.txt
 
     Utilisateur ->> M : Lance le programme
-    M ->> SFML : Crée la fenêtre
+    M ->> M : Initialise le générateur aléatoire
     M ->> J : Crée le jeu (80x80)
+    M ->> GF : Crée le gestionnaire de fichiers
     M ->> J : initialiser()
     J ->> G : Initialise les cellules aléatoirement
+    M ->> SFML : Crée la fenêtre
 
     loop Tant que la fenêtre est ouverte
         M ->> SFML : Vérifie les événements
@@ -357,11 +374,15 @@ sequenceDiagram
             R -->> J : Renvoie le nouvel état
             J ->> G : Met à jour la grille
 
-            M ->> M : Attend 200 ms
+            M ->> M : Attend 150 ms
         end
     end
 
-    M ->> SFML : Ferme la fenêtre
+    M ->> GF : enregistrerGeneration(grille, generation)
+    GF ->> G : Lit les dimensions et les cellules
+    G -->> GF : Renvoie les informations de la grille
+    GF ->> F : Écrit le numéro de génération et la grille
+    GF -->> M : Sauvegarde terminée
     M -->> Utilisateur : Fin du programme
 ```
 
